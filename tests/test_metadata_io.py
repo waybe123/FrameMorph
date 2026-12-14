@@ -5,10 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from tests.conftest import write_test_video
 
 from framemorph.exceptions import SecurityLimitError, UnsupportedFormatError, VideoDecodeError
 from framemorph.video import VideoReader, inspect_video, validate_video_output
+from tests.conftest import write_test_video
 
 
 @pytest.mark.parametrize("ext", [".mp4", ".mov", ".mkv", ".avi", ".webm"])

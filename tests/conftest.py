@@ -85,16 +85,18 @@ def write_test_video(
     with av.open(str(path), mode="w") as container:
         rate = 1000 if vfr else fps
         vstream = container.add_stream(vcodec, rate=rate)
-        vstream.cctx.width = width
-        vstream.cctx.height = height
-        vstream.cctx.pix_fmt = "yuv420p"
+        v_ctx = getattr(vstream, "cctx", vstream.codec_context)
+        v_ctx.width = width
+        v_ctx.height = height
+        v_ctx.pix_fmt = "yuv420p"
         tb = Fraction(1, 1000) if vfr else Fraction(1, 90000)
         vstream.time_base = tb
 
         astream = None
         if with_audio:
             astream = container.add_stream(acodec, rate=44100)
-            astream.cctx.layout = "mono"
+            a_ctx = getattr(astream, "cctx", astream.codec_context)
+            a_ctx.layout = "mono"
 
         pts_acc = 0
         for i in range(num_frames):

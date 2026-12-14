@@ -132,17 +132,14 @@ def inspect_video(
                     if astream.duration is not None and a_tb is not None
                     else None
                 )
-                layout_name = (
-                    str(astream.cctx.layout.name) if getattr(astream.cctx, "layout", None) else None
-                )
+                a_ctx = getattr(astream, "cctx", astream.codec_context)
+                layout_name = str(a_ctx.layout.name) if getattr(a_ctx, "layout", None) else None
                 audio_info = AudioStreamInfo(
                     codec=str(astream.codec_context.name or "unknown"),
                     sample_rate=int(astream.codec_context.sample_rate or 0),
                     channels=int(astream.codec_context.channels or 0),
                     duration=a_dur,
-                    bit_rate=int(astream.cctx.bit_rate)
-                    if getattr(astream.cctx, "bit_rate", None)
-                    else None,
+                    bit_rate=int(a_ctx.bit_rate) if getattr(a_ctx, "bit_rate", None) else None,
                     layout=layout_name,
                 )
 

@@ -124,16 +124,17 @@ class VideoWriter:
             self._container = av.open(str(self.output_path), mode="w")
             rate = Fraction(self.fps).limit_denominator(100000)
             self._stream = self._container.add_stream(self.codec, rate=rate)
-            self._stream.cctx.width = self.width
-            self._stream.cctx.height = self.height
-            self._stream.cctx.pix_fmt = "yuv420p"
+            v_ctx = getattr(self._stream, "cctx", self._stream.codec_context)
+            v_ctx.width = self.width
+            v_ctx.height = self.height
+            v_ctx.pix_fmt = "yuv420p"
             self._stream.time_base = self._time_base
             if self.codec in {"libx264", "libx265", "libvpx-vp9"}:
-                self._stream.cctx.options = {"crf": str(self.crf)}
+                v_ctx.options = {"crf": str(self.crf)}
                 if self.codec == "libx264":
-                    self._stream.cctx.options["preset"] = "medium"
+                    v_ctx.options["preset"] = "medium"
             elif self.codec == "mpeg4":
-                self._stream.cctx.bit_rate = max(2_000_000, self.width * self.height * 6)
+                v_ctx.bit_rate = max(2_000_000, self.width * self.height * 6)
         except Exception as exc:
             raise VideoEncodeError(
                 f"Failed to open output video '{self.output_path}': {exc}"
@@ -265,7 +266,8 @@ def attach_audio_track(
             out_v = out_c.add_stream_from_template(in_v)
             sample_rate = int(in_a.codec_context.sample_rate or 44100)
             out_a = out_c.add_stream(target_acodec, rate=sample_rate)
-            in_layout = in_a.cctx.layout.name if getattr(in_a.cctx, "layout", None) else "stereo"
+            a_ctx = getattr(in_a, "cctx", in_a.codec_context)
+            in_layout = a_ctx.layout.name if getattr(a_ctx, "layout", None) else "stereo"
             resampler = av.AudioResampler(
                 format="fltp",
                 layout=in_layout,

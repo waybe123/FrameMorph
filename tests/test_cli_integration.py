@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 from PIL import Image
-from tests.conftest import write_test_video
 
 from framemorph.cli import main
+from tests.conftest import write_test_video
 
 
 def test_cli_inspect_interpolate_convert_slowmo_evaluate_batch_benchmark(

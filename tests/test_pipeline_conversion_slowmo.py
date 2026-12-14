@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from tests.conftest import write_test_video
 
 from framemorph import (
     CancellationToken,
@@ -16,6 +15,7 @@ from framemorph import (
 )
 from framemorph.exceptions import PipelineCancelledError, VideoEncodeError
 from framemorph.pipeline.scene import SceneChangeDetector
+from tests.conftest import write_test_video
 
 
 @pytest.mark.parametrize("src_fps,target_fps", [(24, 48), (25, 50), (30, 60), (30, 120)])
