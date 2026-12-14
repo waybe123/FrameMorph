@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Local caches, weights, generated benchmark outputs
+models/
+weights/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+!docs/assets/*.png
+!docs/assets/*.svg
+benchmark_results/
+benchmark_data/
+outputs/
+temp/
+tmp/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="FrameMorph Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="160" rx="18" fill="url(#bgGrad)"/>
+  <!-- Boundary Frame A -->
+  <rect x="34" y="36" width="54" height="88" rx="8" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="61" cy="72" r="10" fill="#38bdf8" opacity="0.9"/>
+  <!-- Intermediate Synthesized Frame (t=0.5) -->
+  <rect x="74" y="28" width="58" height="104" rx="8" fill="#0f172a" stroke="url(#accentGrad)" stroke-width="3"/>
+  <circle cx="103" cy="80" r="11" fill="#10b981"/>
+  <!-- Motion Arrows -->
+  <path d="M58 50 L96 50 M90 45 L97 50 L90 55" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M148 110 L110 110 M116 105 L109 110 L116 115" stroke="#10b981" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Boundary Frame B -->
+  <rect x="118" y="36" width="54" height="88" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="145" cy="88" r="10" fill="#10b981" opacity="0.9"/>
+  <!-- Wordmark -->
+  <text x="198" y="84" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="44" font-weight="700" fill="#f8fafc" letter-spacing="-0.5">Frame<tspan fill="#38bdf8">Morph</tspan></text>
+  <text x="200" y="114" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#94a3b8">Optical Flow • Occlusion-Aware Warping • Neural Frame Interpolation</text>
+</svg>
